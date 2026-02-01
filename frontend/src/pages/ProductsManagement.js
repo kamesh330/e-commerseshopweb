@@ -80,7 +80,8 @@ const ProductsManagement = ({ user, setUser }) => {
         category: "",
         image: "",
       });
-      fetchProducts();
+      await fetchProducts();
+      window.dispatchEvent(new CustomEvent('products-updated'));
     } catch (error) {
       toast.error(error.response?.data?.detail || "Failed to save product");
     }
