@@ -16,6 +16,15 @@ const HomePage = ({ user, setUser }) => {
     fetchCategories();
   }, [selectedCategory]);
 
+  useEffect(() => {
+    const handleProductsUpdate = () => {
+      fetchProducts();
+      fetchCategories();
+    };
+    window.addEventListener('products-updated', handleProductsUpdate);
+    return () => window.removeEventListener('products-updated', handleProductsUpdate);
+  }, []);
+
   const fetchProducts = async () => {
     try {
       const url = selectedCategory ? `/products?category=${selectedCategory}` : "/products";
